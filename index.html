@@ -1,0 +1,257 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miss Kayz | The Kayz Collection</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #FAF6F3;
+            --bg-white: #FFFFFF;
+            --plum: #8E244D;
+            --plum-dark: #6D193A;
+            --blush: #F4E4EA;
+            --text-dark: #1E181A;
+            --text-muted: #665A5E;
+            --border: #E8DDE1;
+            --wa-green: #25D366;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg-cream); color: var(--text-dark); line-height: 1.6; }
+        .announcement-bar { background: var(--plum); color: #fff; text-align: center; font-size: 0.8rem; padding: 8px 16px; font-weight: 500; }
+        .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+        .header-inner { max-width: 1160px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .brand-logo { text-decoration: none; color: var(--text-dark); display: flex; flex-direction: column; }
+        .brand-main { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 700; line-height: 1; }
+        .brand-sub { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 2px; color: var(--plum); font-weight: 600; margin-top: 2px; }
+        .bag-trigger { display: flex; align-items: center; gap: 8px; background: var(--bg-cream); border: 1px solid var(--border); padding: 8px 14px; border-radius: 99px; font-weight: 600; font-size: 0.85rem; cursor: pointer; color: var(--text-dark); }
+        .bag-count { background: var(--plum); color: #fff; font-size: 0.75rem; padding: 1px 7px; border-radius: 99px; }
+        .hero { text-align: center; padding: 64px 20px; background: linear-gradient(180deg, #F6ECEF 0%, var(--bg-cream) 100%); border-bottom: 1px solid var(--border); }
+        .eyebrow { text-transform: uppercase; letter-spacing: 2.5px; font-size: 0.75rem; font-weight: 700; color: var(--plum); margin-bottom: 10px; }
+        .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.15; max-width: 720px; margin: 0 auto 16px; }
+        .hero-desc { max-width: 580px; margin: 0 auto 28px; color: var(--text-muted); font-size: 0.98rem; }
+        .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+        .btn-primary { background: var(--plum); color: #fff; text-decoration: none; padding: 12px 26px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; }
+        .btn-secondary { background: #fff; color: var(--text-dark); border: 1px solid var(--border); text-decoration: none; padding: 12px 26px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; }
+        .container { max-width: 1160px; margin: 0 auto; padding: 52px 20px; }
+        .section-alt { background: var(--bg-white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+        .section-header { margin-bottom: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+        .section-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; }
+        .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+        .filter-btn { border: 1px solid var(--border); background: #fff; padding: 6px 14px; border-radius: 99px; font-size: 0.82rem; font-weight: 600; cursor: pointer; color: var(--text-muted); }
+        .filter-btn.active { background: var(--plum); color: #fff; border-color: var(--plum); }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+        .product-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+        .product-img-wrap { position: relative; aspect-ratio: 1/1; background: var(--blush); overflow: hidden; }
+        .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .badge { position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,0.92); color: var(--plum); font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 99px; }
+        .product-info { padding: 18px; display: flex; flex-direction: column; flex-grow: 1; }
+        .product-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+        .product-top h3 { font-size: 1rem; font-weight: 700; }
+        .price { font-weight: 700; color: var(--plum); font-size: 1.05rem; white-space: nowrap; }
+        .product-specs { list-style: none; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 18px; flex-grow: 1; }
+        .product-specs li { padding: 3px 0; border-bottom: 1px dashed #F0E6EA; }
+        .item-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px; flex-grow: 1; }
+        .variant-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .btn-add, .btn-bulk { width: 100%; padding: 10px 12px; border-radius: 8px; font-weight: 600; font-size: 0.84rem; cursor: pointer; border: none; }
+        .btn-add { background: var(--plum); color: #fff; }
+        .btn-bulk { background: var(--blush); color: var(--plum-dark); }
+        .site-footer { background: #181315; color: #D8CED2; padding: 44px 20px 28px; }
+        .footer-brand h3 { font-family: 'Cormorant Garamond', serif; color: #fff; font-size: 1.8rem; margin-bottom: 6px; }
+        .footer-contact { margin-top: 10px; font-size: 0.92rem; }
+        .footer-contact a { color: #F4A7C3; font-weight: 600; text-decoration: none; }
+        .footer-bottom { margin-top: 28px; padding-top: 18px; border-top: 1px solid #2E2528; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 0.8rem; color: #9C8E93; }
+        .agency-credit strong { color: #fff; }
+        .bag-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 90; display: none; }
+        .bag-overlay.open { display: block; }
+        .bag-drawer { position: fixed; top: 0; right: -100%; width: 100%; max-width: 380px; height: 100%; background: #fff; z-index: 100; display: flex; flex-direction: column; transition: right 0.25s ease; box-shadow: -8px 0 30px rgba(0,0,0,0.15); }
+        .bag-drawer.open { right: 0; }
+        .bag-header { padding: 18px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .close-bag { background: none; border: none; font-size: 1.6rem; cursor: pointer; }
+        .bag-items { flex-grow: 1; overflow-y: auto; padding: 18px 20px; }
+        .bag-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+        .qty-controls { display: flex; align-items: center; gap: 8px; }
+        .qty-btn { width: 26px; height: 26px; border: 1px solid var(--border); background: var(--bg-cream); border-radius: 6px; font-weight: 700; cursor: pointer; }
+        .bag-footer { padding: 18px 20px; border-top: 1px solid var(--border); background: var(--bg-cream); }
+        .bag-total-row { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.1rem; margin-bottom: 12px; }
+        .btn-whatsapp { width: 100%; background: var(--wa-green); color: #fff; border: none; padding: 13px; border-radius: 8px; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
+        .btn-whatsapp:disabled { opacity: 0.5; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+    <div class="announcement-bar">Curated Beauty Bundles &amp; Wholesale Deals &bull; WhatsApp Orders: +27 83 569 7838</div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="#" class="brand-logo">
+                <span class="brand-main">Miss Kayz</span>
+                <span class="brand-sub">The Kayz Collection</span>
+            </a>
+            <button class="bag-trigger" id="openBagBtn">
+                <span>Order Bag</span>
+                <span class="bag-count" id="bagCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <p class="eyebrow">Everyday Beauty &amp; Self-Care</p>
+        <h1>Everyday Beauty &amp; Self-Care Essentials</h1>
+        <p class="hero-desc">Thoughtfully assembled holographic pouches, hydrating lip care, and everyday handbag must-haves—available individually, in gift sets, or wholesale packs.</p>
+        <div class="hero-actions">
+            <a href="#combos" class="btn-primary">Shop Combos</a>
+            <a href="#singles" class="btn-secondary">Single &amp; Bulk Deals</a>
+        </div>
+    </section>
+
+    <section class="container" id="combos">
+        <div class="section-header">
+            <div>
+                <p class="eyebrow">Gift &amp; Handbag Sets</p>
+                <h2>Curated Self-Care Combos</h2>
+            </div>
+            <div class="filter-tabs">
+                <button class="filter-btn active" data-filter="all">All Combos</button>
+                <button class="filter-btn" data-filter="under50">Under R50</button>
+                <button class="filter-btn" data-filter="50plus">R50 &amp; Up</button>
+            </div>
+        </div>
+
+        <div class="product-grid" id="combosGrid">
+Use code with caution.
+Starter Set
+
+Combo 4 — Girly Must-HavesR36
+1 Lipgloss1 Mini Baby Wipes1 3-Ply Pocket Tissue1 Vaseline Lip Therapy
+Add to Order Bag
+
+Popular
+
+Combo 1 — Daily EssentialsR46
+1 Lipgloss1 3-Ply Pocket Tissue1 Mini Baby Wipes2 Vaseline Lip Therapies
+Add to Order Bag
+
+Combo 2 — Self-Care GlowR50
+1 Perfumed Handcream1 Lipgloss1 Vaseline Lip Therapy1 Mini Wipes & 1 Pocket Tissue
+Add to Order Bag
+
+Combo 3 — Beauty EssentialsR58
+2 Lipglosses2 Mini Baby Wipes1 3-Ply Pocket Tissue1 Vaseline Lip Therapy
+Add to Order Bag
+
+Deluxe Gift
+
+Combo 5 — The Complete TreatR65
+1 Perfumed Handcream & 1 Lipgloss1 Luxury Satin Scrunchie1 Vaseline Lip Therapy1 Mini Wipes & 1 Pocket Tissue
+Add to Order Bag
+
+
+Retail & Wholesale
+Individual Items & Bulk Packs
+
+Mecow Fruit Lip GlossFrom R12
+Hydrating high-shine fruit lip care for soft, glossy lips.
+Single — R12
+24 Box — R165
+
+
+Vaealice Lip TherapiesFrom R10
+Mini lip balm jars in Coffee, Strawberry, Lemon & Grape.
+Single — R10
+24 Box — R165
+
+
+Yara Scented Hand CreamFrom R12
+Moisturizing 30g handbag tubes with a floral scent.
+Single — R12
+5-Pack — R35
+
+
+D-nee Mini Baby WipesFrom R7
+Alcohol-free, pure water mini wipes for handbags & travel.
+Single — R7
+8-Pack — R40
+
+
+3-Ply Pocket TissuesFrom R8
+Soft 3-ply pocket packs (10 sheets per pack).
+Single — R8
+10-Pack — R50
+
+
+
+
+Miss Kayz
+The Kayz Collection — Everyday Beauty & Self-Care Essentials.
+WhatsApp & Direct Orders: +27 83 569 7838
+© 2026 Miss Kayz. All rights reserved.
+Designed & Developed by RGKM
+
+
+Your Order Bag
+×
+
+Your order bag is empty.
+
+Estimated TotalR0
+Order via WhatsApp
+
+let bag = [];
+const bagDrawer = document.getElementById('bagDrawer');
+const bagOverlay = document.getElementById('bagOverlay');
+const bagItemsEl = document.getElementById('bagItems');
+const bagCountEl = document.getElementById('bagCount');
+const bagTotalEl = document.getElementById('bagTotal');
+const checkoutBtn = document.getElementById('checkoutBtn');
+function toggleBag(open) {
+bagDrawer.classList.toggle('open', open);
+bagOverlay.classList.toggle('open', open);
+}
+document.getElementById('openBagBtn').onclick = () => toggleBag(true);
+document.getElementById('closeBagBtn').onclick = () => toggleBag(false);
+bagOverlay.onclick = () => toggleBag(false);
+function addToBag(name, price) {
+const existing = bag.find(i => i.name === name);
+if (existing) existing.qty++;
+else bag.push({ name, price, qty: 1 });
+renderBag();
+toggleBag(true);
+}
+function changeQty(idx, delta) {
+bag[idx].qty += delta;
+if (bag[idx].qty <= 0) bag.splice(idx, 1);
+renderBag();
+}
+function renderBag() {
+const totalQty = bag.reduce((s, i) => s + i.qty, 0);
+const totalAmt = bag.reduce((s, i) => s + i.price * i.qty, 0);
+bagCountEl.textContent = totalQty;
+bagTotalEl.textContent = 'R' + totalAmt;
+checkoutBtn.disabled = bag.length === 0;
+if (!bag.length) {
+bagItemsEl.innerHTML = 'Your order bag is empty.';
+return;
+}
+bagItemsEl.innerHTML = bag.map((item, idx) => <div class="bag-item"> <div><strong>${item.name}</strong><div style="font-size:0.85rem;color:#665A5E;">R${item.price} each</div></div> <div class="qty-controls"> <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button> <span>${item.qty}</span> <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button> </div> </div>).join('');
+}
+checkoutBtn.onclick = () => {
+const lines = bag.map(i => • ${i.qty}x ${i.name} (R${i.price * i.qty})).join('%0A');
+const total = bag.reduce((s, i) => s + i.price * i.qty, 0);
+const msg = Hi Miss Kayz! I would like to place an order:%0A%0A${lines}%0A%0A*Estimated Total: R${total}*;
+window.open(https://wa.me{msg}, '_blank');
+};
+document.querySelectorAll('.filter-btn').forEach(btn => {
+btn.onclick = () => {
+document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+const f = btn.dataset.filter;
+document.querySelectorAll('#combosGrid .product-card').forEach(card => {
+card.style.display = (f === 'all' || card.dataset.priceGroup === f) ? 'flex' : 'none';
+});
+};
+});
+
